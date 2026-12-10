@@ -4,6 +4,20 @@ TensorFlow의 SSD MobileNet으로 도로 영상에서 객체를 검출하고, �
 
 ![도로 위 차량 검출 데모](./video/dl-github.gif)
 
+## 검출 화면과 거리 계산
+
+```mermaid
+flowchart TD
+    frame["도로 사진 또는 영상 프레임"] --> ssd["SSD MobileNet · 객체 검출"]
+    ssd --> boxes["COCO 라벨과 검출 상자"]
+    boxes --> result["result · 검출 상자와 측정 영역"]
+    calib["도로 위 네 점 · 차선 폭 · 카메라 높이"] --> result
+    result --> warp["test1 · 측정 영역의 원근 변환"]
+    boxes --> width["가까운 차량과 먼 차량의 상자 너비"]
+    width --> gap["차량 사이 거리 추정값"]
+    calib --> gap
+```
+
 ## 샘플로 실행하기
 
 1. 당시 환경은 Python 3.7.3, TensorFlow 1.13.1, OpenCV 3.4.1입니다. 실행 스크립트는 PyQt5, NumPy, Matplotlib, Pillow도 사용합니다.
